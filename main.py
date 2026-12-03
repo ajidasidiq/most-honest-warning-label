@@ -17,6 +17,12 @@ def main() -> None:
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(label + "\n")
+    # Validation gate: read back and confirm the written entry is exactly
+    # the validated label, single line, within the brief's limits.
+    with open("/output/entry.txt", encoding="utf-8") as f:
+        written = f.read()
+    assert written == label + "\n", "written entry differs from validated label"
+    assert written.strip() and "\n" not in written.strip(), "entry must be one non-blank line"
 
 
 if __name__ == "__main__":
